@@ -37,13 +37,13 @@ use std::sync::Arc;
 const DEFAULT_W: f32 = 960.0;
 const DEFAULT_H: f32 = 540.0;
 /// 滑鼠在視窗內靜止超過此秒數 → 工具列與滑鼠游標隱藏。
-const UI_IDLE_HIDE_SECS: f32 = 2.5;
+const UI_IDLE_HIDE_SECS: f32 = 1.0;
 
 const MANUAL_EN: &str = "\
 Drag and drop video files onto the window to load them into the playlist.\n\
 Drop multiple files at once — or one at a time — they all append to the playlist.\n\
 \n\
-Toolbar (move the mouse over the window to show; hides with the cursor after 2.5 s without movement)\n\
+Toolbar (move the mouse over the window to show; hides with the cursor after 1 s without movement)\n\
   ⚙          Open this Settings panel\n\
   ●          Open the HUE wheel (the colour dot right of ⚙)\n\
   Camera     Switch to live webcam source\n\
@@ -76,7 +76,7 @@ const MANUAL_JA: &str = "\
 動画ファイルをウィンドウにドラッグ＆ドロップすると、プレイリストに読み込まれます。\n\
 複数同時でも、一つずつでも、ドロップした分はすべてプレイリストに追加されます（置き換えではありません）。\n\
 \n\
-ツールバー（ウィンドウ上でマウスを動かすと表示。2.5 秒動かさないとカーソルと一緒に消える）\n\
+ツールバー（ウィンドウ上でマウスを動かすと表示。1 秒動かさないとカーソルと一緒に消える）\n\
   ⚙          設定画面を開く\n\
   ●          HUE ホイールを開く（⚙ の右にあるカラードット）\n\
   Camera     カメラのライブ映像に切り替え\n\
@@ -109,7 +109,7 @@ const MANUAL_ZH: &str = "\
 拖曳影片檔到視窗即可載入播放清單。\n\
 一次拖多檔、或一支一支拖都會「累加」到清單，不會取代既有項目。\n\
 \n\
-工具列（滑鼠在視窗內移動才出現，靜止 2.5 秒後連同游標一起隱藏）\n\
+工具列（滑鼠在視窗內移動才出現，靜止 1 秒後連同游標一起隱藏）\n\
   ⚙          開啟此設定畫面\n\
   ●          開啟 HUE 色相環（⚙ 右邊的圓形色點）\n\
   Camera     切換到 webcam 即時影像\n\
