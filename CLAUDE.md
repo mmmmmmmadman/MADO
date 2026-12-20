@@ -147,3 +147,10 @@ vs VisionMod 3.6GB 精簡：移除 SD 模型 / FFmpeg / audio entitlement / DMG 
 - **鍵盤不喚出**：↓ 黑屏 / Space 暫停等快捷鍵不算操作，避免演出中按鍵跳出 UI。
 - **版本號**：0.2.2 → 0.2.3。`packaging/Info.plist` 與 `packaging/build_dmg.sh` 先前漏改停在 0.2.1，一併改為 0.2.3。
 - **驗證**：未實機驗證（雲端 Linux 容器無 ffmpeg、eframe 未開 Linux 視窗 feature，無法完整編譯）；判斷邏輯以 egui 0.31 獨立小專案編譯並模擬通過。
+
+### 2026-12-20 v0.2.3 發佈
+
+- macOS 0.2.3 DMG 由主線 33f0328 建置，notarize Accepted、staple 通過，已安裝到 Mac。
+- 官網 Mac DMG、Windows 安裝程式（PC 端製作）、說明書皆換 0.2.3（madzine-website 6b8212a），部署成功。
+- 閒置隱藏工具列與游標：Mac 未實機測試；PC 一般視窗測試可隱藏，全螢幕未測。
+- 更正：0.2.2 時 Mac 的 Info.plist 與 build_dmg.sh 已改 0.2.2（bdf70c2），非停在 0.2.1。
