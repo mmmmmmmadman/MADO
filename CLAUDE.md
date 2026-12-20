@@ -122,6 +122,13 @@ vs VisionMod 3.6GB 精簡：移除 SD 模型 / FFmpeg / audio entitlement / DMG 
 
 ## 變更紀錄
 
+### 2026-12-20 v0.2.2 — macOS 發佈
+
+- 本機原始碼位置改為 `/Users/madzine/MADZINE/Documents/OpenSource/MADO/`（從 GitHub clone）。
+- 0.2.2 變更只有 Windows 圓形圖示與版本號；macOS Info.plist 與 build_dmg.sh 版本改 0.2.2。
+- 打包用的可重定位 Python 取自已安裝 0.2.1 的 `MADO.app/Contents/Resources/.venv`，複製到 build_dmg.sh 預期的 `VENV_SRC` 路徑。
+- DMG notarize Accepted、staple 通過，已安裝到本機並放上官網。Windows 0.2.2 安裝檔待 PC 端製作（見 HANDOFF_PC.md 開頭）。
+
 ### 2026-06-08 v0.1.0 — 首版
 
 - Rust + egui + Python camera service 架構（複製 VisionMod 經驗）

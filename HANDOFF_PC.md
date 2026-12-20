@@ -1,8 +1,25 @@
 # MADO — PC 端引言
 
-**Repo**：https://github.com/mmmmmmmadman/MADO  （private）
+**Repo**：https://github.com/mmmmmmmadman/MADO
 **著作權**：MADZINE（鐘柏勳 / Pohsun Chung）
-**最後 macOS commit**：`7d52181` Initial commit（2026-06-09）
+**最後 macOS commit**：`bdf70c2` macOS: version 0.2.2（2026-12-20）
+
+---
+
+## 目前狀態（2026-12-20）
+
+- 0.2.2 的程式變更只有 Windows 圓形圖示（`33ed82d`）與版本號；Mac 端功能與 0.2.1 相同。
+- **macOS 已完成**：0.2.2 DMG 已建、notarize Accepted、staple 通過，已裝進 Mac `/Applications`，已放上官網（madzine-website commit `14a9faa`，GitHub Pages 部署成功）。官網 MADO 頁版本欄已改 v0.2.2，說明書已換 0.2.2 版。
+- **Windows 待做**：官網 Windows 下載仍是 `MADO-v0.2.1-Windows-Setup.exe`，需在 PC 上：
+  1. `git pull` 本 repo 到 `bdf70c2` 以後。
+  2. `cargo build --release`，`dist\.venv` 照 0.2.1 打包時的做法準備（見 commit `045f5fa`、`501bbed` 與 `packaging/installer_win.iss`）。
+  3. Inno Setup 編譯 `packaging/installer_win.iss`（版本已是 0.2.2），產出 `installer_output\MADO-v0.2.2-Windows-Setup.exe`。
+  4. 安裝到這台 PC，確認版本 0.2.2、圖示為圓形（圓環外透明），可開啟、相機與影片可用。
+  5. 官網 repo（https://github.com/mmmmmmmadman/madzine-website）：`git rm assets/downloads/MADO-v0.2.1-Windows-Setup.exe`，放入新 exe；`mado.html` 的 Windows 下載連結改成 0.2.2 檔名；`DEVLOG.md` 加一段紀錄；commit、push，確認 GitHub Actions「Deploy to GitHub Pages」成功。
+
+---
+
+## 以下為 2026-06 首次移植時的原始引言（PC 移植已於 0.2.0 完成，僅供參考）
 
 ---
 
