@@ -10,12 +10,8 @@
 
 - 0.2.2 的程式變更只有 Windows 圓形圖示（`33ed82d`）與版本號；Mac 端功能與 0.2.1 相同。
 - **macOS 已完成**：0.2.2 DMG 已建、notarize Accepted、staple 通過，已裝進 Mac `/Applications`，已放上官網（madzine-website commit `14a9faa`，GitHub Pages 部署成功）。官網 MADO 頁版本欄已改 v0.2.2，說明書已換 0.2.2 版。
-- **Windows 待做**：官網 Windows 下載仍是 `MADO-v0.2.1-Windows-Setup.exe`，需在 PC 上：
-  1. `git pull` 本 repo 到 `bdf70c2` 以後。
-  2. `cargo build --release`，`dist\.venv` 照 0.2.1 打包時的做法準備（見 commit `045f5fa`、`501bbed` 與 `packaging/installer_win.iss`）。
-  3. Inno Setup 編譯 `packaging/installer_win.iss`（版本已是 0.2.2），產出 `installer_output\MADO-v0.2.2-Windows-Setup.exe`。
-  4. 安裝到這台 PC，確認版本 0.2.2、圖示為圓形（圓環外透明），可開啟、相機與影片可用。
-  5. 官網 repo（https://github.com/mmmmmmmadman/madzine-website）：`git rm assets/downloads/MADO-v0.2.1-Windows-Setup.exe`，放入新 exe；`mado.html` 的 Windows 下載連結改成 0.2.2 檔名；`DEVLOG.md` 加一段紀錄；commit、push，確認 GitHub Actions「Deploy to GitHub Pages」成功。
+- **Windows 安裝檔已完成（2026-12-20，PC）**：`cargo build --release` + 沿用既有 `dist\.venv` + ISCC 產出 `installer_output\MADO-v0.2.2-Windows-Setup.exe`（74,397,472 bytes）。已靜默安裝到本機：登錄版本 0.2.2、exe 圖示四角透明（圓形）、pyvenv.cfg home 改寫正確、cv2/numpy/pygrabber 可 import、啟動後相機服務起來且 frame.bin 持續更新、ffmpeg/rtaudio DLL 齊全。影片播放未在 PC 上實際拖檔測試。
+- **官網 Windows 下載待換**：PC 無法直接推官網，安裝檔交由使用者手動上傳。官網仍需：刪 `assets/downloads/MADO-v0.2.1-Windows-Setup.exe`、放入 0.2.2 exe、`mado.html` Windows 連結改 0.2.2 檔名、`DEVLOG.md` 加紀錄、確認 GitHub Pages 部署成功。
 
 ---
 
