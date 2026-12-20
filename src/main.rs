@@ -36,12 +36,14 @@ use std::sync::Arc;
 
 const DEFAULT_W: f32 = 960.0;
 const DEFAULT_H: f32 = 540.0;
+/// 滑鼠在視窗內靜止超過此秒數 → 工具列與滑鼠游標隱藏。
+const UI_IDLE_HIDE_SECS: f32 = 1.0;
 
 const MANUAL_EN: &str = "\
 Drag and drop video files onto the window to load them into the playlist.\n\
 Drop multiple files at once — or one at a time — they all append to the playlist.\n\
 \n\
-Toolbar (hover the window to show)\n\
+Toolbar (move the mouse over the window to show; hides with the cursor after 1 s without movement)\n\
   ⚙          Open this Settings panel\n\
   ●          Open the HUE wheel (the colour dot right of ⚙)\n\
   Camera     Switch to live webcam source\n\
@@ -74,7 +76,7 @@ const MANUAL_JA: &str = "\
 動画ファイルをウィンドウにドラッグ＆ドロップすると、プレイリストに読み込まれます。\n\
 複数同時でも、一つずつでも、ドロップした分はすべてプレイリストに追加されます（置き換えではありません）。\n\
 \n\
-ツールバー（ウィンドウにマウスを乗せると表示）\n\
+ツールバー（ウィンドウ上でマウスを動かすと表示。1 秒動かさないとカーソルと一緒に消える）\n\
   ⚙          設定画面を開く\n\
   ●          HUE ホイールを開く（⚙ の右にあるカラードット）\n\
   Camera     カメラのライブ映像に切り替え\n\
@@ -107,7 +109,7 @@ const MANUAL_ZH: &str = "\
 拖曳影片檔到視窗即可載入播放清單。\n\
 一次拖多檔、或一支一支拖都會「累加」到清單，不會取代既有項目。\n\
 \n\
-工具列（滑鼠進入視窗才出現）\n\
+工具列（滑鼠在視窗內移動才出現，靜止 1 秒後連同游標一起隱藏）\n\
   ⚙          開啟此設定畫面\n\
   ●          開啟 HUE 色相環（⚙ 右邊的圓形色點）\n\
   Camera     切換到 webcam 即時影像\n\
@@ -374,6 +376,8 @@ struct MadoApp {
     texture: Option<egui::TextureHandle>,
     last_uploaded_frame_id: u64,
     hover_active: bool,
+    /// 最後一次使用者操作（滑鼠移動 / 按鍵 / 點擊 / 滾輪）的時間，供閒置隱藏判定。
+    last_activity: std::time::Instant,
 
     mode: Mode,
     playlist: Playlist,
@@ -427,6 +431,7 @@ impl MadoApp {
             texture: None,
             last_uploaded_frame_id: 0,
             hover_active: false,
+            last_activity: std::time::Instant::now(),
             mode: Mode::Camera,
             playlist: Playlist::default(),
             show_playlist: false,
@@ -711,9 +716,37 @@ impl eframe::App for MadoApp {
         self.poll_video_eof();
         self.upload_frame(ctx);
 
-        // hover 偵測：用 pointer.has_pointer + viewport hovered。
-        let hover = ctx.input(|i| i.pointer.has_pointer());
-        self.hover_active = hover;
+        // 工具列顯示判定：滑鼠在視窗內，且最近 UI_IDLE_HIDE_SECS 秒內有操作。
+        // 單螢幕全螢幕時滑鼠永遠在視窗內，只靠 has_pointer 會讓工具列永不消失，
+        // 因此加上閒置計時；隱藏時同時隱藏滑鼠游標（見 update 結尾）。
+        let (has_pointer, active_input) = ctx.input(|i| {
+            let moved = i.pointer.delta() != egui::Vec2::ZERO
+                || i.pointer.motion().is_some_and(|m| m != egui::Vec2::ZERO);
+            let any_down = i.pointer.any_down() || i.pointer.any_pressed();
+            let clicks = i.events.iter().any(|e| {
+                // 鍵盤快捷鍵（黑屏 / 暫停）不喚出工具列，只算滑鼠操作。
+                matches!(
+                    e,
+                    egui::Event::MouseWheel { .. } | egui::Event::PointerButton { .. }
+                )
+            });
+            (i.pointer.has_pointer(), moved || any_down || clicks)
+        });
+        if active_input {
+            self.last_activity = std::time::Instant::now();
+        }
+        // 下列情況即使靜止也保持顯示：滑鼠停在工具列 / 面板上、有下拉或 popup 開啟、
+        // 設定或 HUE 色相環開啟中。
+        // 黑屏 Area 蓋滿整個視窗，不能算「停在面板上」。
+        let keep_visible = (ctx.is_pointer_over_area() && !self.blackout)
+            || ctx.memory(|m| m.any_popup_open())
+            || self.show_settings
+            || self.hue_wheel.show;
+        if keep_visible {
+            self.last_activity = std::time::Instant::now();
+        }
+        let idle = self.last_activity.elapsed().as_secs_f32() >= UI_IDLE_HIDE_SECS;
+        self.hover_active = has_pointer && !idle;
 
         egui::CentralPanel::default()
             .frame(egui::Frame::NONE.fill(egui::Color32::from_rgb(8, 8, 12)))
@@ -821,6 +854,12 @@ impl eframe::App for MadoApp {
             &mut self.hue_wheel,
             accent,
         );
+
+        // 7. 滑鼠游標：在視窗內但工具列已因閒置隱藏 → 一併隱藏游標。
+        //    放在最後，覆蓋本幀任何 widget 設定的游標樣式。
+        if has_pointer && !self.hover_active && !self.show_settings {
+            ctx.set_cursor_icon(egui::CursorIcon::None);
+        }
     }
 
     fn on_exit(&mut self) {

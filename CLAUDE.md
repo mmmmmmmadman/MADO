@@ -1,6 +1,6 @@
 # MADO
 
-**版本**：0.1.0（2026-06-08）
+**版本**：0.2.3（2026-12-20）
 **著作權**：MADZINE（鐘柏勳 / Pohsun Chung）
 **位置**：`/Users/madzine/MADZINE/Documents/FeatureRef/MADO/`
 
@@ -16,7 +16,7 @@ macOS 專用無邊框 USB camera 預覽小工具。
 | 上下/左右翻轉 | overlay 按鈕 → UV flip（GPU 端） |
 | 永遠置頂 | `ViewportCommand::WindowLevel(AlwaysOnTop/Normal)` toggle |
 | 雙擊全螢幕 | `response.double_clicked()` → `ViewportCommand::Fullscreen` |
-| Hover overlay | 滑鼠進視窗才出現控制列（相機 ComboBox / Flip H / Flip V / Always On Top / Close），移出立即消失 |
+| Hover overlay | 滑鼠在視窗內移動才出現控制列（相機 ComboBox / Flip H / Flip V / Always On Top / Close）；移出立即消失，靜止 1 秒（`UI_IDLE_HIDE_SECS`）連同游標一起隱藏 |
 | 相機切換 | ComboBox（硬體裝置例外允許下拉），spcamera_unique-id 識別 |
 | 全畫面拖曳 | `response.drag_started()` → `ViewportCommand::StartDrag` |
 | 右下角 resize | 16×16 hit-test → `BeginResize(SouthEast)` |
@@ -138,3 +138,12 @@ vs VisionMod 3.6GB 精簡：移除 SD 模型 / FFmpeg / audio entitlement / DMG 
 - 白 squircle + 珊瑚粉圓環 + 漢字「窓」icon（與 VisionMod 陰陽呼應）
 - 自包含 DMG 52MB（內嵌可重定位 venv + scripts）
 - Notarized + Stapled，Gatekeeper accepted
+
+### 2026-12-20 v0.2.3 — 閒置隱藏工具列與游標
+
+- **問題**：原本控制列只看 `pointer.has_pointer()`。有外接螢幕時滑鼠可移出視窗，控制列會消失；單螢幕全螢幕時滑鼠永遠在視窗內，控制列永不消失。
+- **修正**（`src/main.rs`）：控制列顯示條件改為「滑鼠在視窗內，且最近 `UI_IDLE_HIDE_SECS`（1 秒）內有滑鼠移動 / 點擊 / 滾輪」；隱藏時在 `update` 結尾 `set_cursor_icon(CursorIcon::None)` 一併隱藏游標。
+- **保持顯示的例外**：滑鼠停在工具列 / 面板上（`is_pointer_over_area`，黑屏時排除，因黑屏 Area 蓋滿視窗）、有 popup 開啟、設定面板或 HUE 色相環開啟中。
+- **鍵盤不喚出**：↓ 黑屏 / Space 暫停等快捷鍵不算操作，避免演出中按鍵跳出 UI。
+- **版本號**：0.2.2 → 0.2.3。`packaging/Info.plist` 與 `packaging/build_dmg.sh` 先前漏改停在 0.2.1，一併改為 0.2.3。
+- **驗證**：未實機驗證（雲端 Linux 容器無 ffmpeg、eframe 未開 Linux 視窗 feature，無法完整編譯）；判斷邏輯以 egui 0.31 獨立小專案編譯並模擬通過。
