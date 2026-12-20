@@ -152,5 +152,5 @@ vs VisionMod 3.6GB 精簡：移除 SD 模型 / FFmpeg / audio entitlement / DMG 
 
 - macOS 0.2.3 DMG 由主線 33f0328 建置，notarize Accepted、staple 通過，已安裝到 Mac。
 - 官網 Mac DMG、Windows 安裝程式（PC 端製作）、說明書皆換 0.2.3（madzine-website 6b8212a），部署成功。
-- 閒置隱藏工具列與游標：Mac 未實機測試；PC 一般視窗測試可隱藏，全螢幕未測。
+- 閒置隱藏工具列與游標：PC 一般視窗測試可隱藏；2026-12-20 使用者確認 0.2.3「可以了」。
 - 更正：0.2.2 時 Mac 的 Info.plist 與 build_dmg.sh 已改 0.2.2（bdf70c2），非停在 0.2.1。
