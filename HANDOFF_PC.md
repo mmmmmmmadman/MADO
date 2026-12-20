@@ -11,7 +11,7 @@
 - 0.2.2 的程式變更只有 Windows 圓形圖示（`33ed82d`）與版本號；Mac 端功能與 0.2.1 相同。
 - **macOS 已完成**：0.2.2 DMG 已建、notarize Accepted、staple 通過，已裝進 Mac `/Applications`，已放上官網（madzine-website commit `14a9faa`，GitHub Pages 部署成功）。官網 MADO 頁版本欄已改 v0.2.2，說明書已換 0.2.2 版。
 - **Windows 安裝檔已完成（2026-12-20，PC）**：`cargo build --release` + 沿用既有 `dist\.venv` + ISCC 產出 `installer_output\MADO-v0.2.2-Windows-Setup.exe`（74,397,472 bytes）。已靜默安裝到本機：登錄版本 0.2.2、exe 圖示四角透明（圓形）、pyvenv.cfg home 改寫正確、cv2/numpy/pygrabber 可 import、啟動後相機服務起來且 frame.bin 持續更新、ffmpeg/rtaudio DLL 齊全。影片播放未在 PC 上實際拖檔測試。
-- **官網 Windows 下載已換（2026-12-20，Mac 端）**：0.2.1 exe 已刪、0.2.2 exe 已放入、mado.html 連結已改、DEVLOG 已記錄（madzine-website commit `f1107ce`），GitHub Pages 部署成功。0.2.2 發佈 Mac 與 Windows 皆已完成。
+- **官網 Windows 下載已換（2026-12-20，Mac 端）**：0.2.1 exe 已刪、0.2.2 exe 已放入、mado.html 連結已改、DEVLOG 已記錄（madzine-website commit `f1107ce`），GitHub Pages 部署成功。0.2.2 發佈 Mac 與 Windows 皆已完成；madzine.work 上 0.2.2 安裝檔回應 200、大小 74,397,472 bytes 與 PC 本機檔一致。
 
 ---
 
